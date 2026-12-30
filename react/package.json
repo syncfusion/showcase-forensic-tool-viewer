@@ -1,0 +1,46 @@
+{
+  "name": "forensic-tool-viewer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/boot-frame.mjs && vite",
+    "build": "node scripts/boot-frame.mjs && tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test:browser": "node browser-check.mjs --config browser-check.config.json",
+    "evidence": "node run-evidence.mjs --plan evidence-plan.json"
+  },
+  "dependencies": {
+    "@syncfusion/ej2-notifications": "^35.2.12",
+    "@syncfusion/ej2-pdf-export": "^35.2.12",
+    "@syncfusion/ej2-react-buttons": "^35.2.12",
+    "@syncfusion/ej2-react-charts": "^35.2.12",
+    "@syncfusion/ej2-react-diagrams": "^35.2.12",
+    "@syncfusion/ej2-react-dropdowns": "^35.2.12",
+    "@syncfusion/ej2-react-grids": "^35.2.12",
+    "@syncfusion/ej2-react-heatmap": "^35.2.12",
+    "@syncfusion/ej2-react-inputs": "^35.2.12",
+    "@syncfusion/ej2-react-navigations": "^35.2.12",
+    "@syncfusion/ej2-react-pdfviewer": "^35.2.12",
+    "@syncfusion/ej2-react-popups": "^35.2.12",
+    "@syncfusion/ej2-tailwind3-dark-theme": "^35.2.12",
+    "@syncfusion/ej2-tailwind3-theme": "^35.2.12",
+    "js-md5": "^0.11.0",
+    "js-sha256": "^1.1.0",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

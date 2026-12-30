@@ -1,0 +1,24 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* The app scrolls inside its own main pane, never through the browser scrollbar. */
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--sf-font-sans);
+  background: var(--color-sf-bg-primary);
+  color: var(--color-sf-fg-primary);
+}

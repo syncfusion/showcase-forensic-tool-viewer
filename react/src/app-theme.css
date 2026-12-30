@@ -1,0 +1,112 @@
+/* App theme layer on top of the factory tokens (tokens.css) and the Syncfusion Tailwind 3 bundle
+   (design-system.md, "Interaction states", "Syncfusion KPI Card pattern"). Light first, then dark. */
+
+/* ---------- App token extensions ---------- */
+:root {
+  /* Primitive: brand accent fills (white text keeps 4.5:1 on every fill in both themes). */
+  --app-color-accent-500: #2e90fa;
+  --app-color-accent-600: #175cd3;
+  --app-color-accent-700: #1849a9;
+  --app-color-accent-800: #194185;
+  --app-color-accent-200: #b2ccff;
+  /* Primitive: heatmap intensity bands (one blue family: intensity, not judgement). */
+  --app-color-heat-1: #e0f2fc;
+  --app-color-heat-2: #bcddfc;
+  --app-color-heat-3: #99c9f9;
+  --app-color-heat-4: #6eb8ef;
+  --app-color-heat-5: #48aaf1;
+  --app-color-heat-6: #1f62bb;
+  /* Primitive: relationship graph node fills (categories, never status hues; white labels read on both). */
+  --app-color-graph-device: #1d4ed8;
+  --app-color-graph-contact: #a21caf;
+
+  /* Semantic / component */
+  --app-heat-1: var(--app-color-heat-1);
+  --app-heat-2: var(--app-color-heat-2);
+  --app-heat-3: var(--app-color-heat-3);
+  --app-heat-4: var(--app-color-heat-4);
+  --app-heat-5: var(--app-color-heat-5);
+  --app-heat-6: var(--app-color-heat-6);
+  --app-graph-device: var(--app-color-graph-device);
+  --app-graph-contact: var(--app-color-graph-contact);
+  --app-graph-node-fg: var(--sf-color-white);
+  --app-graph-link: var(--sf-color-slate-900);
+  --app-graph-canvas: var(--color-sf-bg-surface);
+  /* Range navigator: the area behind the thumbs and the dimmed region outside the selection. */
+  --app-navigator-area: var(--sf-color-blue-200);
+  --app-navigator-unselected: rgb(235 237 240 / 85%);
+  /* Ink for a label drawn inside a status-tone slice. */
+  --app-on-tone: var(--sf-color-white);
+}
+
+:root[data-theme='dark'] {
+  --app-color-accent-500: #3b82f6;
+  --app-color-accent-600: #2563eb;
+  --app-color-accent-700: #1d4ed8;
+  --app-color-accent-800: #1e40af;
+  --app-color-accent-200: #1e3a8a;
+  --app-graph-node-fg: #ffffff;
+  --app-graph-link: var(--sf-color-slate-500);
+  --app-navigator-area: #1d5f86;
+  --app-navigator-unselected: rgb(2 6 23 / 70%);
+  --app-on-tone: #0f172a;
+}
+
+/* ---------- Syncfusion accent = the app's brand (the theme ships indigo) ----------
+   Higher specificity than the theme bundle's :root, which loads after it. */
+:root[data-theme] {
+  --color-sf-primary: var(--app-color-accent-600);
+  --color-sf-primary-text-color: #ffffff;
+  --color-sf-primary-light: var(--app-color-accent-500);
+  --color-sf-primary-lighter: var(--color-sf-bg-brand-subtle);
+  --color-sf-primary-dark: var(--app-color-accent-700);
+  --color-sf-primary-darker: var(--app-color-accent-800);
+  --color-sf-primary-bg-color: var(--app-color-accent-600);
+  --color-sf-primary-border-color: var(--app-color-accent-600);
+  --color-sf-primary-text: #ffffff;
+  --color-sf-primary-bg-color-hover: var(--app-color-accent-700);
+  --color-sf-primary-border-color-hover: var(--app-color-accent-700);
+  --color-sf-primary-text-hover: #ffffff;
+  --color-sf-primary-bg-color-pressed: var(--app-color-accent-800);
+  --color-sf-primary-border-color-pressed: var(--app-color-accent-800);
+  --color-sf-primary-text-pressed: #ffffff;
+  --color-sf-primary-bg-color-focus: var(--app-color-accent-700);
+  --color-sf-primary-border-color-focus: var(--app-color-accent-700);
+  --color-sf-primary-text-focus: #ffffff;
+  --color-sf-primary-bg-color-disabled: var(--app-color-accent-200);
+  --color-sf-primary-border-color-disabled: var(--app-color-accent-200);
+  --color-sf-primary-text-disabled: #ffffff;
+  --color-sf-primary-outline: var(--color-sf-focus-ring);
+}
+:root[data-theme='dark'] { --color-sf-primary-text-disabled: rgb(255 255 255 / 30%); }
+
+/* ---------- Base interaction ---------- */
+button:not(:disabled), [role='button'], a[href], summary, label[for] { cursor: pointer; }
+
+/* ---------- Panels: Syncfusion Cards that only hold content ----------
+   The panel's layout is in App.css (.fv-panel); here: no hover tint or pressed border. */
+.e-card.fv-panel:hover, .e-card.fv-panel:active, .e-card.fv-panel:focus-within {
+  background: var(--app-card-bg);
+  border-color: var(--app-card-border);
+  box-shadow: var(--app-card-shadow);
+}
+
+/* ---------- Keyboard focus is visible; a mouse click leaves no ring ----------
+   Syncfusion's rules are unlayered, hence !important. */
+.e-grid .e-rowcell:focus-visible, .e-grid .e-headercell:focus-visible { box-shadow: inset 0 0 0 2px var(--app-focus-ring) !important; }
+.e-grid .e-rowcell.e-focused:not(:focus-visible), .e-grid .e-headercell.e-focused:not(:focus-visible) { box-shadow: none !important; }
+.e-grid .e-groupdroparea:focus-visible { outline: 2px solid var(--app-focus-ring) !important; outline-offset: -2px; }
+.e-grid:focus-visible { outline: 2px solid var(--app-focus-ring) !important; outline-offset: 2px; }
+.app-shell-link:focus-visible { outline: 2px solid var(--app-focus-ring) !important; outline-offset: 2px; }
+:is(.e-chart, .e-accumulationchart, .e-rangenavigator, .e-heatmap, .e-diagram):focus-visible,
+:is(.e-chart, .e-accumulationchart, .e-rangenavigator, .e-heatmap, .e-diagram) :focus-visible {
+  outline: 2px solid var(--app-focus-ring) !important;
+  outline-offset: -2px;
+}
+
+/* ---------- Loading indicator (index.html carries the same rules for the startup frame) ---------- */
+.app-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 240px; padding: 24px; color: var(--color-sf-fg-secondary); font-size: 14px; text-align: center; }
+.app-loading--overlay { position: absolute; inset: 0; min-height: 0; background: color-mix(in srgb, var(--color-sf-bg-surface) 88%, transparent); z-index: 5; }
+.app-loading__ring { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--color-sf-border-primary); border-top-color: var(--color-sf-fg-brand-primary); animation: app-loading-spin 0.8s linear infinite; }
+@keyframes app-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .app-loading__ring { animation: none; } }
